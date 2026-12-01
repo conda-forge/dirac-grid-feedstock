@@ -1,13 +1,12 @@
 context:
   version: "9.1.25"
-  python_min: "3.11"
 
 recipe:
   name: dirac-grid
   version: ${{ version }}
 
 build:
-  number: 0
+  number: 1
 
 outputs:
   - package:
@@ -84,6 +83,8 @@ outputs:
           - dirac-admin-ban-se = DIRAC.DataManagementSystem.scripts.dirac_admin_ban_se:main
           - dirac-admin-ban-site = DIRAC.Interfaces.scripts.dirac_admin_ban_site:main
           - dirac-admin-ce-info = DIRAC.Interfaces.scripts.dirac_admin_ce_info:main
+          - dirac-admin-debug-ce = DIRAC.WorkloadManagementSystem.scripts.dirac_admin_debug_ce:main
+          - dirac-admin-debug-user = DIRAC.FrameworkSystem.scripts.dirac_admin_debug_user:main
           - dirac-admin-check-config-options = DIRAC.ConfigurationSystem.scripts.dirac_admin_check_config_options:main
           - dirac-admin-delete-user = DIRAC.Interfaces.scripts.dirac_admin_delete_user:main
           - dirac-admin-get-CAs = DIRAC.FrameworkSystem.scripts.dirac_admin_get_CAs:main
@@ -284,8 +285,7 @@ outputs:
         - python-gfal2
         - importlib-metadata >=4.4
         - importlib-resources
-        # m2crypto breaks dirac clients on versions >=0.46,<0.50
-        - m2crypto >=0.36,<0.46.0a0 | >=0.50
+        - m2crypto >=0.50
         - packaging
         - paramiko
         - pexpect
@@ -302,7 +302,7 @@ outputs:
         - sqlalchemy
         - typing_extensions >=4.3.0
         - voms
-        - authlib >=1.0.0.a2
+        - authlib >=1.9.0
         - pyjwt
         - dominate
         - zstandard
